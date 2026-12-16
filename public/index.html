@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SILVARON LLP | Technology-Led EPC &amp; Infrastructure</title>
+  <meta name="description" content="SILVARON LLP — End-to-end Engineering, Procurement, and Construction (EPC) platform for urban infrastructure, airports, metros, HVDC grids, and semiconductor fabs." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-tags">
+        <span class="tag-pill">#EngineeringTomorrowsNation</span>
+        <span>#NetZeroBy2040</span>
+        <span>Safety Index: 99.94%</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="top-link-btn" id="openPortalBtn">
+          <span>Live Submissions Desk</span>
+          <span class="badge-count" id="submissionsBadge">0</span>
+        </button>
+        <button type="button" class="top-link-btn" id="topSearchBtn">
+          <span>Quick Search (Ctrl+K)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="SILVARON LLP Home">
+        <div class="brand-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 20h18M6 20V8l6-4 6 4v12M10 20v-5h4v5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>SILVARON LLP</strong>
+          <span>EPC &amp; Nation Infrastructure</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#sectors">Sectors</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">EPC Lifecycle</a></li>
+        <li><a href="#sustainability">Sustainability</a></li>
+        <li><a href="#careers">Careers</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="header-cta-group">
+        <button type="button" class="icon-btn" id="headerSearchBtn" title="Search website (Ctrl+K)" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="headerRfpBtn">Partner / RFP</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Carousel Showcase -->
+  <section class="hero" id="hero">
+    <div class="hero-blueprint-grid"></div>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow" id="heroEyebrow">Landmark Nation Building · Technology-Led EPC</div>
+        <h1 id="heroTitle">Engineering Complex Infrastructure That Defines Generations</h1>
+        <p class="hero-lead" id="heroSubtitle">
+          From seismic-resilient civic complexes and international greenfield airports to ±800 kV HVDC grids and semiconductor cleanrooms, we deliver certainty at national scale.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-accent">Explore Landmark Projects</a>
+          <button type="button" class="btn btn-glass" id="heroRfpBtn">Request Tender Brief</button>
+          <button type="button" class="btn btn-glass" id="heroCapabilitiesBtn">5-Stage EPC Model</button>
+        </div>
+
+        <div class="hero-carousel-controls">
+          <button type="button" class="carousel-arrow" id="heroPrevBtn" aria-label="Previous featured project">&#8592;</button>
+          <div class="carousel-dots" id="heroDots"></div>
+          <button type="button" class="carousel-arrow" id="heroNextBtn" aria-label="Next featured project">&#8594;</button>
+          <button type="button" class="top-link-btn" id="heroAutoToggle">Pause Showcase</button>
+        </div>
+      </div>
+
+      <div class="hero-card" id="heroFeaturedCard">
+        <div class="hero-card-art" id="heroCardArt"></div>
+        <div class="hero-card-body">
+          <h3 id="heroCardTitle">Loading Project...</h3>
+          <div class="hero-card-meta" id="heroCardMeta">Location · Impact</div>
+          <div class="hero-card-footer">
+            <span id="heroCardValue" style="font-weight:700; color:var(--cyan-400);">—</span>
+            <button type="button" class="btn btn-accent btn-sm" id="heroInspectBtn">Inspect Case Study</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Impact Ribbon -->
+    <div class="kpi-ribbon">
+      <div class="container kpi-grid" id="kpiGrid">
+        <div class="kpi-item"><div class="kpi-value">215+</div><div class="kpi-label">Landmark Projects Delivered</div></div>
+        <div class="kpi-item"><div class="kpi-value">44 GW+</div><div class="kpi-label">Power &amp; Grid Capacity</div></div>
+        <div class="kpi-item"><div class="kpi-value">1,280 km</div><div class="kpi-label">Metro &amp; Transit Corridors</div></div>
+        <div class="kpi-item"><div class="kpi-value">99.94%</div><div class="kpi-label">Safe Man-Hours Index</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us & Heritage Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="section-title">Precision Engineering Backed by Decades of Trust</h2>
+        </div>
+        <p class="section-subtitle">
+          A technology-first EPC enterprise uniting 5D BIM digital twins, modular fabrication, and uncompromising safety governance.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <div class="tab-pills" id="aboutTabs">
+            <button type="button" class="pill-btn active" data-about="purpose">Our Purpose</button>
+            <button type="button" class="pill-btn" data-about="safety">Zero-Harm Safety</button>
+            <button type="button" class="pill-btn" data-about="digital">5D BIM &amp; Digital</button>
+            <button type="button" class="pill-btn" data-about="footprint">Global Presence</button>
+          </div>
+          <div class="about-panel" id="aboutPanel"></div>
+        </div>
+
+        <div class="heritage-card">
+          <span class="eyebrow" style="color:var(--cyan-400);">Evolution Timeline</span>
+          <h3 style="margin:0; font-family:var(--font-display); font-size:1.5rem;">Four Decades of Nation-Scale Milestones</h3>
+          <div class="timeline-years" id="timelineYears">
+            <button type="button" class="year-btn active" data-year="1979">1979</button>
+            <button type="button" class="year-btn" data-year="2004">2004</button>
+            <button type="button" class="year-btn" data-year="2018">2018</button>
+            <button type="button" class="year-btn" data-year="2026">2026</button>
+          </div>
+          <div class="heritage-detail" id="heritageDetail"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Sectors Explorer -->
+  <section class="section section-alt" id="sectors">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Core Business Verticals</span>
+          <h2 class="section-title">8 Strategic Infrastructure Sectors</h2>
+        </div>
+        <p class="section-subtitle">
+          Click any sector below to inspect our specialized engineering capabilities or filter live projects in that domain.
+        </p>
+      </div>
+
+      <div class="sectors-layout">
+        <div class="sectors-grid" id="sectorsGrid"></div>
+        <aside class="sector-spotlight" id="sectorSpotlight"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Landmark Projects Portfolio -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Execution Portfolio</span>
+          <h2 class="section-title">Iconic Projects Across India &amp; Beyond</h2>
+        </div>
+        <p class="section-subtitle">
+          Filter by sector or completion status, inspect real-time execution milestones, or download engineering briefs directly from Node.js.
+        </p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-group" id="projectSectorFilters">
+          <button type="button" class="pill-btn active" data-sector="all">All Sectors</button>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="pill-btn active" data-status="all" id="statusAll">All Status</button>
+          <button type="button" class="pill-btn" data-status="Completed" id="statusCompleted">Completed</button>
+          <button type="button" class="pill-btn" data-status="Ongoing" id="statusOngoing">Ongoing</button>
+          <input type="search" class="search-input" id="projectSearchInput" placeholder="Search city, client, project..." />
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5-Stage EPC Services Lifecycle -->
+  <section class="section section-dark" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Integrated Delivery Model</span>
+          <h2 class="section-title">Concept to Commissioning &amp; Lifecycle Care</h2>
+        </div>
+        <p class="section-subtitle">
+          Select any lifecycle phase to explore how SILVARON LLP eliminates interface risk across mega-programs.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-steps" id="serviceSteps"></div>
+        <div class="service-detail-card" id="serviceDetailCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sustainability & Carbon Calculator -->
+  <section class="section section-alt" id="sustainability">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">ESG &amp; Net-Zero 2040</span>
+          <h2 class="section-title">Building Clean Infrastructure &amp; Thriving Communities</h2>
+        </div>
+        <p class="section-subtitle">
+          Measurable decarbonization across concrete, green power, water stewardship, and Kaushal Shakti artisan training.
+        </p>
+      </div>
+
+      <div class="esg-grid">
+        <div class="esg-cards">
+          <div class="esg-stat-card">
+            <strong>41%</strong>
+            <div style="font-weight:700; color:var(--navy-950);">Carbon Intensity Reduction</div>
+            <p style="margin:0.4rem 0 0; font-size:0.88rem; color:var(--slate-500);">Via low-clinker green concrete, solar batching plants &amp; electric cranes.</p>
+          </div>
+          <div class="esg-stat-card">
+            <strong>1.8B L</strong>
+            <div style="font-weight:700; color:var(--navy-950);">Water Recharged Annually</div>
+            <p style="margin:0.4rem 0 0; font-size:0.88rem; color:var(--slate-500);">Closed-loop curing and zero-liquid-discharge project camps.</p>
+          </div>
+          <div class="esg-stat-card">
+            <strong>35,400+</strong>
+            <div style="font-weight:700; color:var(--navy-950);">Artisans Certified</div>
+            <p style="margin:0.4rem 0 0; font-size:0.88rem; color:var(--slate-500);">Trained at 14 Kaushal Shakti residential skill academies.</p>
+          </div>
+          <div class="esg-stat-card">
+            <strong>2040</strong>
+            <div style="font-weight:700; color:var(--navy-950);">Net-Zero Target Year</div>
+            <p style="margin:0.4rem 0 0; font-size:0.88rem; color:var(--slate-500);">Verified Science-Based Targets across Scope 1, 2 &amp; priority Scope 3.</p>
+          </div>
+        </div>
+
+        <div class="esg-calculator">
+          <span class="eyebrow">Interactive Impact Estimator</span>
+          <h3 style="margin:0 0 0.4rem; font-family:var(--font-display);">Estimate Green-EPC CO₂ Savings</h3>
+          <p style="margin:0 0 1rem; font-size:0.9rem; color:var(--slate-500);">
+            Adjust project scale &amp; renewable mix to simulate annual carbon abatement versus conventional construction.
+          </p>
+
+          <div class="range-row">
+            <label for="calcBudgetRange">
+              <span>Project Scale (₹ Crore)</span>
+              <span id="calcBudgetVal">₹2,500 Cr</span>
+            </label>
+            <input type="range" id="calcBudgetRange" min="250" max="10000" step="250" value="2500" />
+          </div>
+
+          <div class="range-row">
+            <label for="calcGreenMix">
+              <span>Green Concrete &amp; Solar Site Share</span>
+              <span id="calcGreenMixVal">65%</span>
+            </label>
+            <input type="range" id="calcGreenMix" min="15" max="100" step="5" value="65" />
+          </div>
+
+          <div class="calc-output">
+            <div>
+              <div style="font-size:0.82rem; font-weight:700; color:#047857;">Estimated CO₂e Abated</div>
+              <strong id="calcSavingsResult">48,750 Tonnes/Yr</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="applyEsgToRfpBtn">Include in RFP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Careers Portal -->
+  <section class="section" id="careers">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Careers at SILVARON LLP</span>
+          <h2 class="section-title">Build Iconic Landmarks With 12,000+ Professionals</h2>
+        </div>
+        <p class="section-subtitle">
+          Browse open engineering, digital construction, and safety mandates—and submit applications directly via our Node.js careers API.
+        </p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-group" id="jobDeptFilters">
+          <button type="button" class="pill-btn active" data-dept="all">All Departments</button>
+        </div>
+        <input type="search" class="search-input" id="jobSearchInput" placeholder="Filter roles by title or city..." />
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Media Center & Newsletter -->
+  <section class="section section-alt" id="media">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Media Center</span>
+          <h2 class="section-title">Newsroom, Milestones &amp; Technical Briefings</h2>
+        </div>
+        <div class="filter-group" id="newsFilters">
+          <button type="button" class="pill-btn active" data-cat="all">All Updates</button>
+          <button type="button" class="pill-btn" data-cat="Press Release">Press Releases</button>
+          <button type="button" class="pill-btn" data-cat="Project Milestone">Milestones</button>
+          <button type="button" class="pill-btn" data-cat="Sustainability & CSR">Sustainability</button>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+
+      <div class="newsletter-banner">
+        <div>
+          <h3 style="margin:0 0 0.25rem; font-family:var(--font-display);">Subscribe to the SILVARON LLP Engineering &amp; ESG Digest</h3>
+          <p style="margin:0; color:#cbd5e1; font-size:0.92rem;">Quarterly project breakthroughs, tender alerts, and net-zero engineering whitepapers.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your work email..." required />
+          <button type="submit" class="btn btn-accent">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us & Regional Offices -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Connect With Us</span>
+          <h2 class="section-title">Start a Tender Inquiry or Strategic Partnership</h2>
+        </div>
+        <p class="section-subtitle">
+          Reach our corporate headquarters or central engineering hubs. All inquiries are persisted with a live tracking ID.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <h3 style="margin:0 0 0.75rem; font-family:var(--font-display);">Regional Operating Hubs</h3>
+          <div class="tab-pills" id="officeTabs"></div>
+          <div class="office-card" id="officeDetailCard"></div>
+        </div>
+
+        <form class="form-card" id="contactForm">
+          <h3 style="margin:0 0 1rem; font-family:var(--font-display);">Submit Project Inquiry / RFP</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cName">Full Name *</label>
+              <input id="cName" name="name" type="text" placeholder="e.g., Aarav Deshmukh" required />
+            </div>
+            <div class="field">
+              <label for="cEmail">Work Email *</label>
+              <input id="cEmail" name="email" type="email" placeholder="aarav@enterprise.in" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cOrg">Organization / Authority</label>
+              <input id="cOrg" name="organization" type="text" placeholder="Company or Public Agency" />
+            </div>
+            <div class="field">
+              <label for="cSector">Target Sector</label>
+              <select id="cSector" name="sector"></select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cType">Inquiry Category</label>
+              <select id="cType" name="inquiryType">
+                <option value="RFP / Tender">RFP / Turnkey Tender</option>
+                <option value="Vendor Registration">Vendor &amp; Supplier Empanelment</option>
+                <option value="JV / Consortium">Joint Venture / Consortium</option>
+                <option value="Media / Corporate">Corporate &amp; Media Desk</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cBudget">Estimated Scope / Value</label>
+              <select id="cBudget" name="budget">
+                <option value="₹100 – 500 Cr">₹100 – 500 Cr</option>
+                <option value="₹500 – 2,500 Cr">₹500 – 2,500 Cr</option>
+                <option value="₹2,500 Cr+ Mega Program">₹2,500 Cr+ Mega Program</option>
+                <option value="Advisory / Pre-Bid">Advisory / Pre-Bid</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cMessage">Scope &amp; Timeline Details *</label>
+            <textarea id="cMessage" name="message" rows="4" placeholder="Describe project location, technical requirements, and target schedule..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Inquiry &amp; Generate Ticket ID</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1.15rem; color:#ffffff;">SILVARON LLP</strong>
+          <p style="font-size:0.88rem; margin-top:0.65rem;">
+            A reference-inspired Node.js enterprise EPC web application showcasing complex infrastructure delivery, interactive workflows, and live REST API persistence.
+          </p>
+        </div>
+        <div>
+          <strong style="color:#fff;">Explore</strong>
+          <ul class="footer-links">
+            <li><a href="#about">About &amp; Heritage</a></li>
+            <li><a href="#sectors">Infrastructure Sectors</a></li>
+            <li><a href="#projects">Landmark Projects</a></li>
+            <li><a href="#services">5-Stage EPC Lifecycle</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:#fff;">Connect &amp; Talent</strong>
+          <ul class="footer-links">
+            <li><a href="#sustainability">Net-Zero 2040 ESG</a></li>
+            <li><a href="#careers">Open Engineering Roles</a></li>
+            <li><a href="#media">Media &amp; Press Releases</a></li>
+            <li><a href="#contact">Regional Offices &amp; RFP</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:#fff;">Platform Tools</strong>
+          <ul class="footer-links">
+            <li><button type="button" class="top-link-btn" id="footerPortalBtn">Open Submissions Tracker</button></li>
+            <li><button type="button" class="top-link-btn" id="footerSearchBtn">Search Catalog</button></li>
+            <li><a href="#hero">Back to Top &#8593;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 SILVARON LLP (Reference EPC Demo Built on Node.js)</span>
+        <span>All APIs Live · Zero External Dependencies</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Dynamic Modal -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modalEyebrow">Details</span>
+          <h2 id="modalTitle" style="margin:0; font-family:var(--font-display);">Modal Title</h2>
+        </div>
+        <button type="button" class="close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script src="/illustrations.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
