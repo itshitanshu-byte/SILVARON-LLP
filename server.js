@@ -124,7 +124,7 @@ async function handleApi(req, res, urlObj) {
     const store = await readStore();
     return sendJson(res, 200, {
       status: 'ok',
-      service: 'SILVARON LLP Enterprise Platform',
+      service: 'SILVARON LLP Platform',
       counts: {
         sectors: catalog.sectors.length,
         projects: catalog.projects.length,
@@ -139,13 +139,12 @@ async function handleApi(req, res, urlObj) {
   if (req.method === 'GET' && pathname === '/api/overview') {
     return sendJson(res, 200, {
       sectors: catalog.sectors,
-      services: catalog.services,
       offices: catalog.offices,
       kpis: [
-        { label: 'Landmark Projects Delivered', value: 215, suffix: '+' },
-        { label: 'Power & Grid Capacity', value: 44, suffix: ' GW+' },
-        { label: 'Metro & Transit Corridors', value: 1280, suffix: ' km' },
-        { label: 'Safe Man-Hours Index', value: 99.94, suffix: '%' }
+        { label: 'Founded in Mumbai', value: 2025, suffix: '' },
+        { label: 'Delivered & Active Sites', value: 14, suffix: '' },
+        { label: 'Engineers & Site Staff', value: 48, suffix: '+' },
+        { label: 'Zero-Harm Safety Record', value: 100, suffix: '%' }
       ]
     });
   }
@@ -217,24 +216,15 @@ async function handleApi(req, res, urlObj) {
     return sendJson(res, 200, { jobs: filtered, departments });
   }
 
-  if (req.method === 'GET' && pathname === '/api/news') {
-    const category = searchParams.get('category') || 'all';
-    const filtered = catalog.newsArticles.filter(
-      (n) => category === 'all' || n.category.toLowerCase() === category.toLowerCase()
-    );
-    return sendJson(res, 200, { articles: filtered });
-  }
-
   if (req.method === 'GET' && pathname === '/api/search') {
     const q = (searchParams.get('q') || '').trim();
     if (!q) {
-      return sendJson(res, 200, { projects: [], sectors: [], jobs: [], articles: [] });
+      return sendJson(res, 200, { projects: [], sectors: [], jobs: [] });
     }
     return sendJson(res, 200, {
       projects: catalog.projects.filter((p) => matchesQuery(p, q, ['title', 'sectorName', 'location', 'summary'])),
       sectors: catalog.sectors.filter((s) => matchesQuery(s, q, ['name', 'tagline', 'description'])),
-      jobs: catalog.jobs.filter((j) => matchesQuery(j, q, ['title', 'department', 'location', 'summary'])),
-      articles: catalog.newsArticles.filter((a) => matchesQuery(a, q, ['title', 'category', 'excerpt', 'body']))
+      jobs: catalog.jobs.filter((j) => matchesQuery(j, q, ['title', 'department', 'location', 'summary']))
     });
   }
 
