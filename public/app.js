@@ -24,7 +24,7 @@
   const ABOUT_CONTENT = {
     purpose: {
       title: 'Engineering National Foundations with Speed & Integrity',
-      body: 'Inspired by India’s premier EPC pioneers, SILVARON LLP combines deep multidisciplinary engineering with localized execution discipline to deliver mission-critical infrastructure.',
+      body: 'Built on over four decades of heavy civil and industrial execution, SILVARON LLP combines multidisciplinary engineering with disciplined field delivery for mission-critical national infrastructure.',
       points: [
         'Single-point EPC accountability from feasibility through commissioning',
         'Over 82% repeat mandates across strategic public & industrial clients',
@@ -32,26 +32,26 @@
       ]
     },
     safety: {
-      title: 'Zero-Harm Culture & AI-Assisted Site Governance',
-      body: 'Every project site operates under non-negotiable life-saving protocols, real-time telemetry, and proactive behavioural safety coaching across 420M+ safe man-hours.',
+      title: 'Zero-Harm Culture & Live Site Governance',
+      body: 'Every project site operates under non-negotiable life-saving protocols, continuous sensor telemetry, and proactive behavioural safety coaching across 420M+ safe man-hours.',
       points: [
-        'AI computer-vision cameras monitoring PPE & crane exclusion zones 24/7',
+        'Automated perimeter telemetry monitoring PPE & crane exclusion zones 24/7',
         'Daily digital permit-to-work & confined-space atmospheric checks',
         'ISO 45001 & ISO 14001 certified operations across all domestic and global hubs'
       ]
     },
     digital: {
       title: '5D BIM, Drone Photogrammetry & Digital Twins',
-      body: 'We build every complex asset digitally before mobilizing on site—eliminating costly rework and integrating real-time Primavera scheduling with cost and carbon tracking.',
+      body: 'We verify every complex asset digitally before mobilizing on site—eliminating costly rework and integrating real-time Primavera scheduling with cost and carbon tracking.',
       points: [
         'Clash-free federated 3D/4D/5D BIM workflows with cloud CDE',
-        'Autonomous drone LiDAR earthwork & corridor progress analytics',
-        'IoT concrete maturity sensors & predictive asset commissioning'
+        'Drone LiDAR earthwork & linear corridor progress surveying',
+        'Embedded concrete maturity sensors & predictive commissioning logs'
       ]
     },
     footprint: {
       title: 'Pan-India Core with Strategic Global Reach',
-      body: 'Headquartered in Mumbai with major engineering hubs in Hyderabad, Noida, Chennai, and international operations in MENA, South Asia, and Africa.',
+      body: 'Headquartered in Mumbai with central engineering hubs in Hyderabad, Noida, and Chennai, alongside active regional operations in MENA, South Asia, and Africa.',
       points: [
         '4 Central Engineering & Procurement Hubs + 95+ active project sites',
         '6,500+ vetted global and MSME manufacturing & fabrication partners',
@@ -71,11 +71,11 @@
     },
     2018: {
       title: 'Mega-Project Era: Civic Landmarks, Metros & Sea Bridges',
-      text: 'Transitioned into technology-led 5D BIM execution for underground TBM metro networks, orthotropic marine bridges, and iconic national civic complexes.'
+      text: 'Adopted federated 5D BIM execution for underground TBM metro networks, orthotropic marine bridges, and landmark national civic complexes.'
     },
     2026: {
       title: 'Semiconductor Fabs, Green Hydrogen & Net-Zero 2040',
-      text: 'Pioneering ISO-class wafer fab cleanrooms, ±800 kV renewable HVDC evacuation links, and green ammonia export complexes on the path to Net-Zero 2040.'
+      text: 'Delivering ISO-class wafer fab cleanrooms, ±800 kV renewable HVDC evacuation links, and green ammonia export complexes on the path to Net-Zero 2040.'
     }
   };
 
@@ -130,12 +130,11 @@
     if (!featured.length) return;
     const item = featured[state.heroIndex % featured.length];
 
-    $('#heroCardArt').innerHTML =
-      `<span class="hero-card-badge">${escapeHtml(item.sectorName)} · ${escapeHtml(item.status)}</span>` +
-      window.SilvaronIllustrations.getProjectArtwork(item.illustration, item.themeColor, item.accentColor);
+    $('#heroCardBadge').textContent = `${item.sectorName} · ${item.status}`;
+    $('#heroCardArt').innerHTML = `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.title)}" />`;
     $('#heroCardTitle').textContent = item.title;
     $('#heroCardMeta').textContent = `${item.location} · ${item.impactMetric}`;
-    $('#heroCardValue').textContent = `Contract Value: ${item.value}`;
+    $('#heroCardValue').textContent = item.value;
     $('#heroInspectBtn').onclick = () => openProjectModal(item.id);
 
     const dots = $('#heroDots');
@@ -169,9 +168,9 @@
     const data = ABOUT_CONTENT[key] || ABOUT_CONTENT.purpose;
     $('#aboutPanel').innerHTML = `
       <h3>${escapeHtml(data.title)}</h3>
-      <p style="margin:0; color:var(--slate-700);">${escapeHtml(data.body)}</p>
+      <p style="margin:0; color:var(--ink-secondary);">${escapeHtml(data.body)}</p>
       <ul class="check-list">
-        ${data.points.map((pt) => `<li><span class="check-dot">&#10003;</span><span>${escapeHtml(pt)}</span></li>`).join('')}
+        ${data.points.map((pt) => `<li><span class="check-dot">&mdash;</span><span>${escapeHtml(pt)}</span></li>`).join('')}
       </ul>
     `;
   }
@@ -179,9 +178,9 @@
   function renderTimelineYear(year) {
     const data = TIMELINE_DATA[year] || TIMELINE_DATA[1979];
     $('#heritageDetail').innerHTML = `
-      <div style="color:var(--amber-500); font-weight:700; font-size:0.9rem; margin-bottom:0.3rem;">Milestone ${escapeHtml(year)}</div>
-      <h4 style="margin:0 0 0.5rem; font-family:var(--font-display); font-size:1.15rem;">${escapeHtml(data.title)}</h4>
-      <p style="margin:0; color:#e2e8f0; font-size:0.92rem;">${escapeHtml(data.text)}</p>
+      <div class="mono-label" style="color:var(--copper); font-weight:600; margin-bottom:0.3rem;">Milestone · ${escapeHtml(year)}</div>
+      <h4 style="margin:0 0 0.4rem; font-family:var(--font-serif); font-size:1.15rem; font-weight:600;">${escapeHtml(data.title)}</h4>
+      <p style="margin:0; color:var(--ink-secondary); font-size:0.9rem;">${escapeHtml(data.text)}</p>
     `;
   }
 
@@ -190,10 +189,11 @@
     const grid = $('#sectorsGrid');
     grid.innerHTML = state.sectors
       .map(
-        (s) => `
+        (s, idx) => `
       <button type="button" class="sector-card ${s.id === state.selectedSectorId ? 'active' : ''}" data-sector-id="${escapeHtml(s.id)}">
         <div class="sector-icon">${window.SilvaronIllustrations.getSectorIcon(s.icon)}</div>
         <div>
+          <span class="sector-num">0${idx + 1}</span>
           <h3>${escapeHtml(s.name)}</h3>
           <div class="sector-stat">${escapeHtml(s.stats)}</div>
         </div>
@@ -212,15 +212,20 @@
     const active = state.sectors.find((s) => s.id === state.selectedSectorId) || state.sectors[0];
     if (!active) return;
     $('#sectorSpotlight').innerHTML = `
-      <span class="sector-spotlight-badge">${escapeHtml(active.stats)}</span>
-      <h3>${escapeHtml(active.name)}</h3>
-      <p style="color:var(--slate-700); margin:0 0 1rem;">${escapeHtml(active.description)}</p>
-      <ul class="check-list">
-        ${active.highlights.map((h) => `<li><span class="check-dot">&#10003;</span><span>${escapeHtml(h)}</span></li>`).join('')}
-      </ul>
-      <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:1.4rem;">
-        <button type="button" class="btn btn-primary btn-sm" id="sectorViewProjectsBtn">View Sector Projects</button>
-        <button type="button" class="btn btn-outline btn-sm" id="sectorInquiryBtn">Request Sector Bid</button>
+      <div class="sector-spotlight-media">
+        <img src="${escapeHtml(active.image || '/images/hero-bridge.jpg')}" alt="${escapeHtml(active.imageAlt || active.name)}" loading="lazy" />
+      </div>
+      <div class="sector-spotlight-body">
+        <span class="sector-spotlight-badge">${escapeHtml(active.stats)}</span>
+        <h3>${escapeHtml(active.name)}</h3>
+        <p style="color:var(--ink-secondary); margin:0 0 1rem; font-size:0.93rem;">${escapeHtml(active.description)}</p>
+        <ul class="check-list">
+          ${active.highlights.map((h) => `<li><span class="check-dot">&mdash;</span><span>${escapeHtml(h)}</span></li>`).join('')}
+        </ul>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.35rem;">
+          <button type="button" class="btn btn-primary btn-sm" id="sectorViewProjectsBtn">View Sector Projects</button>
+          <button type="button" class="btn btn-outline btn-sm" id="sectorInquiryBtn">Request Sector Bid</button>
+        </div>
       </div>
     `;
 
@@ -236,7 +241,7 @@
 
   /* ---------------- PROJECTS ---------------- */
   function syncProjectSectorButtons() {
-    $$('#projectSectorFilters .pill-btn').forEach((btn) => {
+    $$('#projectSectorFilters .filter-tab').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.sector === state.projectSector);
     });
   }
@@ -245,16 +250,16 @@
     const wrap = $('#projectSectorFilters');
     const btns = [
       { id: 'all', label: 'All Sectors' },
-      ...state.sectors.slice(0, 6).map((s) => ({ id: s.id, label: s.shortName }))
+      ...state.sectors.slice(0, 7).map((s) => ({ id: s.id, label: s.shortName }))
     ];
     wrap.innerHTML = btns
       .map(
         (b) =>
-          `<button type="button" class="pill-btn ${b.id === state.projectSector ? 'active' : ''}" data-sector="${escapeHtml(b.id)}">${escapeHtml(b.label)}</button>`
+          `<button type="button" class="filter-tab ${b.id === state.projectSector ? 'active' : ''}" data-sector="${escapeHtml(b.id)}">${escapeHtml(b.label)}</button>`
       )
       .join('');
 
-    $$('#projectSectorFilters .pill-btn').forEach((btn) => {
+    $$('#projectSectorFilters .filter-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.projectSector = btn.dataset.sector;
         syncProjectSectorButtons();
@@ -278,9 +283,9 @@
     const grid = $('#projectsGrid');
     if (!state.projects.length) {
       grid.innerHTML = `
-        <div style="grid-column:1/-1; text-align:center; padding:2.5rem; background:var(--slate-50); border-radius:14px; border:1px dashed var(--slate-200);">
-          <h3 style="margin:0 0 0.4rem;">No matching projects found</h3>
-          <p style="margin:0 0 1rem; color:var(--slate-500);">Try clearing the search term or switching back to All Sectors.</p>
+        <div style="grid-column:1/-1; text-align:center; padding:2.5rem; background:var(--bg-surface); border-radius:var(--radius-md); border:1px dashed var(--rule);">
+          <h3 style="margin:0 0 0.4rem; font-family:var(--font-serif);">No matching projects found</h3>
+          <p style="margin:0 0 1rem; color:var(--ink-secondary);">Try clearing the search term or switching back to All Sectors.</p>
           <button type="button" class="btn btn-primary btn-sm" id="resetProjectFiltersBtn">Reset Filters</button>
         </div>
       `;
@@ -301,8 +306,8 @@
         (p) => `
       <article class="project-card">
         <div class="project-thumb">
-          <span class="status-chip ${p.status.toLowerCase() === 'completed' ? 'completed' : ''}">${escapeHtml(p.status)} · ${escapeHtml(p.year)}</span>
-          ${window.SilvaronIllustrations.getProjectArtwork(p.illustration, p.themeColor, p.accentColor)}
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.title)}" loading="lazy" />
+          <span class="status-chip ${p.status.toLowerCase() === 'completed' ? 'completed' : ''}">${escapeHtml(p.status)} &middot; ${escapeHtml(p.year)}</span>
         </div>
         <div class="project-body">
           <span class="project-sector-label">${escapeHtml(p.sectorName)}</span>
@@ -313,7 +318,7 @@
           </div>
           <p class="project-summary">${escapeHtml(p.summary)}</p>
           <div class="project-card-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-inspect-project="${escapeHtml(p.id)}" style="flex:1;">Inspect Case Study</button>
+            <button type="button" class="btn btn-primary btn-sm" data-inspect-project="${escapeHtml(p.id)}" style="flex:1;">Case Study &rarr;</button>
             <a class="btn btn-outline btn-sm" href="/api/projects/${encodeURIComponent(p.id)}/brief" download>Brief</a>
           </div>
         </div>
@@ -334,28 +339,28 @@
         `${p.sectorName} · ${p.status} (${p.year})`,
         p.title,
         `
-        <div style="border-radius:12px; overflow:hidden; height:190px; margin-bottom:1.1rem;">
-          ${window.SilvaronIllustrations.getProjectArtwork(p.illustration, p.themeColor, p.accentColor)}
+        <div style="border-radius:var(--radius-sm); overflow:hidden; aspect-ratio:16/9; margin-bottom:1.1rem; border:1px solid var(--rule);">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.title)}" style="width:100%; height:100%; object-fit:cover;" />
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.75rem; background:var(--slate-50); padding:0.9rem; border-radius:10px; margin-bottom:1rem;">
-          <div><small style="color:var(--slate-500);">Location</small><div style="font-weight:700;">${escapeHtml(p.location)}</div></div>
-          <div><small style="color:var(--slate-500);">Contract Value</small><div style="font-weight:700;">${escapeHtml(p.value)}</div></div>
-          <div><small style="color:var(--slate-500);">Client</small><div style="font-weight:700;">${escapeHtml(p.client)}</div></div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.75rem; background:var(--bg-paper); border:1px solid var(--rule); padding:0.9rem; border-radius:var(--radius-sm); margin-bottom:1rem;">
+          <div><small style="color:var(--ink-muted); font-family:var(--font-mono); text-transform:uppercase; font-size:0.72rem;">Location</small><div style="font-weight:600;">${escapeHtml(p.location)}</div></div>
+          <div><small style="color:var(--ink-muted); font-family:var(--font-mono); text-transform:uppercase; font-size:0.72rem;">Contract Value</small><div class="mono-val" style="font-weight:600;">${escapeHtml(p.value)}</div></div>
+          <div><small style="color:var(--ink-muted); font-family:var(--font-mono); text-transform:uppercase; font-size:0.72rem;">Client</small><div style="font-weight:600;">${escapeHtml(p.client)}</div></div>
         </div>
-        <p style="margin:0 0 1rem; color:var(--slate-700);">${escapeHtml(p.summary)}</p>
-        <div style="font-weight:700; color:var(--navy-900); margin-bottom:0.4rem;">Key Engineering Scope</div>
-        <ul class="check-list" style="margin-bottom:1.2rem;">
-          ${p.scope.map((item) => `<li><span class="check-dot">&#10003;</span><span>${escapeHtml(item)}</span></li>`).join('')}
+        <p style="margin:0 0 1rem; color:var(--ink-secondary);">${escapeHtml(p.summary)}</p>
+        <div style="font-weight:600; color:var(--ink-primary); margin-bottom:0.4rem;">Key Engineering Scope</div>
+        <ul class="check-list" style="margin-bottom:1.25rem;">
+          ${p.scope.map((item) => `<li><span class="check-dot">&mdash;</span><span>${escapeHtml(item)}</span></li>`).join('')}
         </ul>
-        <div style="font-weight:700; color:var(--navy-900); margin-bottom:0.6rem;">Execution Milestone Progress</div>
+        <div style="font-weight:600; color:var(--ink-primary); margin-bottom:0.6rem;">Execution Milestone Progress</div>
         <div style="display:grid; gap:0.75rem; margin-bottom:1.4rem;">
           ${p.milestones
             .map(
               (m) => `
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:500;">
                 <span>${escapeHtml(m.phase)}</span>
-                <span>${escapeHtml(m.progress)}%</span>
+                <span class="mono-val">${escapeHtml(m.progress)}%</span>
               </div>
               <div class="progress-track"><div class="progress-fill" style="width:${Number(m.progress)}%;"></div></div>
             </div>
@@ -364,14 +369,14 @@
             .join('')}
         </div>
         <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <a class="btn btn-primary" href="/api/projects/${encodeURIComponent(p.id)}/brief" download>Download Engineering Brief (.txt)</a>
+          <a class="btn btn-primary" href="/api/projects/${encodeURIComponent(p.id)}/brief" download>Download Project Fact Sheet (.txt)</a>
           <button type="button" class="btn btn-outline" id="modalRfpForProjectBtn">Inquire About Similar Scope</button>
         </div>
       `
       );
       $('#modalRfpForProjectBtn').onclick = () => {
         closeModal();
-        openRfpModal(p.sectorName, `Reference inquiry inspired by ${p.title} (${p.location}).`);
+        openRfpModal(p.sectorName, `Scope inquiry related to ${p.title} (${p.location}).`);
       };
     } catch (err) {
       showToast(err.message, true);
@@ -387,8 +392,8 @@
       <button type="button" class="service-step-btn ${svc.id === state.selectedServiceId ? 'active' : ''}" data-svc-id="${escapeHtml(svc.id)}">
         <span class="step-num">${escapeHtml(svc.step)}</span>
         <div>
-          <div style="font-weight:700;">${escapeHtml(svc.title)}</div>
-          <div style="font-size:0.82rem; opacity:0.8;">${escapeHtml(svc.subtitle)}</div>
+          <div style="font-weight:600;">${escapeHtml(svc.title)}</div>
+          <div style="font-size:0.82rem; opacity:0.78;">${escapeHtml(svc.subtitle)}</div>
         </div>
       </button>
     `
@@ -407,25 +412,25 @@
 
     $('#serviceDetailCard').innerHTML = `
       <div>
-        <span class="eyebrow" style="color:var(--cyan-400);">Phase ${escapeHtml(active.step)}</span>
-        <h3 style="margin:0 0 0.65rem; font-family:var(--font-display); font-size:1.55rem;">${escapeHtml(active.title)}</h3>
-        <p style="color:#e2e8f0; margin:0 0 1rem;">${escapeHtml(active.description)}</p>
+        <span class="eyebrow" style="color:#e8b08a;">Phase ${escapeHtml(active.step)}</span>
+        <h3>${escapeHtml(active.title)}</h3>
+        <p style="color:#d3dde8; margin:0 0 0.85rem; font-size:0.94rem;">${escapeHtml(active.description)}</p>
         <div class="service-metric-box">
           <strong>${escapeHtml(active.metricValue)}</strong>
-          <span style="font-size:0.9rem; color:#e2e8f0;">${escapeHtml(active.metricLabel)}</span>
+          <span style="font-size:0.88rem; color:#d3dde8;">${escapeHtml(active.metricLabel)}</span>
         </div>
         <ul class="check-list">
           ${active.capabilities
-            .map((c) => `<li style="color:#e2e8f0;"><span class="check-dot" style="background:rgba(56,189,248,0.2); color:var(--cyan-400);">&#10003;</span><span>${escapeHtml(c)}</span></li>`)
+            .map((c) => `<li><span class="check-dot">&mdash;</span><span>${escapeHtml(c)}</span></li>`)
             .join('')}
         </ul>
       </div>
       <div style="margin-top:1.5rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
-        <button type="button" class="btn btn-accent btn-sm" id="svcRfpBtn">Request ${escapeHtml(active.step)} Capability Deck</button>
-        <a href="#contact" class="btn btn-glass btn-sm">Talk to Engineering Desk</a>
+        <button type="button" class="btn btn-copper btn-sm" id="svcRfpBtn">Request Phase ${escapeHtml(active.step)} Deck</button>
+        <a href="#contact" class="btn btn-hero-outline btn-sm">Speak With Engineering Desk</a>
       </div>
     `;
-    $('#svcRfpBtn').onclick = () => openRfpModal('EPC Lifecycle Advisory', `Requesting capability deck for Phase ${active.step}: ${active.title}.`);
+    $('#svcRfpBtn').onclick = () => openRfpModal('EPC Lifecycle Advisory', `Requesting technical capability deck for Phase ${active.step}: ${active.title}.`);
   }
 
   /* ---------------- ESG CALCULATOR ---------------- */
@@ -448,13 +453,13 @@
     if (initFilters) {
       const deptWrap = $('#jobDeptFilters');
       deptWrap.innerHTML = [
-        `<button type="button" class="pill-btn active" data-dept="all">All Departments</button>`,
-        ...data.departments.map((d) => `<button type="button" class="pill-btn" data-dept="${escapeHtml(d)}">${escapeHtml(d)}</button>`)
+        `<button type="button" class="filter-tab active" data-dept="all">All Departments</button>`,
+        ...data.departments.map((d) => `<button type="button" class="filter-tab" data-dept="${escapeHtml(d)}">${escapeHtml(d)}</button>`)
       ].join('');
-      $$('#jobDeptFilters .pill-btn').forEach((btn) => {
+      $$('#jobDeptFilters .filter-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.jobDept = btn.dataset.dept;
-          $$('#jobDeptFilters .pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.dept === state.jobDept));
+          $$('#jobDeptFilters .filter-tab').forEach((b) => b.classList.toggle('active', b.dataset.dept === state.jobDept));
           loadJobs(false);
         });
       });
@@ -465,7 +470,7 @@
   function renderJobs() {
     const grid = $('#jobsGrid');
     if (!state.jobs.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1; padding:2rem; text-align:center; background:var(--slate-50); border-radius:12px;">No open positions match that filter.</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1; padding:2rem; text-align:center; background:var(--bg-surface); border:1px solid var(--rule); border-radius:var(--radius-md);">No open positions match that filter.</div>`;
       return;
     }
 
@@ -478,10 +483,10 @@
           <span class="meta-tag">${escapeHtml(job.location)}</span>
           <span class="meta-tag">${escapeHtml(job.experience)}</span>
         </div>
-        <h3 style="margin:0.2rem 0; font-family:var(--font-display); font-size:1.12rem; color:var(--navy-950);">${escapeHtml(job.title)}</h3>
-        <p style="margin:0; font-size:0.9rem; color:var(--slate-700); flex:1;">${escapeHtml(job.summary)}</p>
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.6rem; border-top:1px solid var(--slate-100);">
-          <small style="color:var(--slate-500); font-weight:600;">Ref: ${escapeHtml(job.id)}</small>
+        <h3>${escapeHtml(job.title)}</h3>
+        <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary); flex:1;">${escapeHtml(job.summary)}</p>
+        <div class="job-card-foot">
+          <small class="mono-label" style="color:var(--ink-muted);">Ref: ${escapeHtml(job.id)}</small>
           <button type="button" class="btn btn-primary btn-sm" data-apply-job="${escapeHtml(job.id)}">Apply Now</button>
         </div>
       </article>
@@ -509,7 +514,7 @@
           </div>
           <div class="field">
             <label for="appEmail">Email Address *</label>
-            <input id="appEmail" type="email" required placeholder="you@example.com" />
+            <input id="appEmail" type="email" required placeholder="name@domain.in" />
           </div>
         </div>
         <div class="form-grid">
@@ -568,16 +573,21 @@
       .map(
         (a) => `
       <article class="news-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-            <span class="news-cat">${escapeHtml(a.category)}</span>
-            <small style="color:var(--slate-500);">${escapeHtml(a.date)} · ${escapeHtml(a.readTime)}</small>
-          </div>
-          <h3 style="margin:0.45rem 0; font-family:var(--font-display); font-size:1.15rem; color:var(--navy-950);">${escapeHtml(a.title)}</h3>
-          <p style="margin:0; color:var(--slate-700); font-size:0.91rem;">${escapeHtml(a.excerpt)}</p>
+        <div class="news-thumb">
+          <img src="${escapeHtml(a.image || '/images/hero-bridge.jpg')}" alt="${escapeHtml(a.title)}" loading="lazy" />
         </div>
-        <div>
-          <button type="button" class="btn btn-outline btn-sm" data-read-news="${escapeHtml(a.id)}">Read Full Briefing &#8594;</button>
+        <div class="news-body">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <span class="news-cat">${escapeHtml(a.category)}</span>
+              <small class="mono-label">${escapeHtml(a.date)} &middot; ${escapeHtml(a.readTime)}</small>
+            </div>
+            <h3>${escapeHtml(a.title)}</h3>
+            <p style="margin:0; color:var(--ink-secondary); font-size:0.89rem;">${escapeHtml(a.excerpt)}</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline btn-sm" data-read-news="${escapeHtml(a.id)}">Read Briefing &rarr;</button>
+          </div>
         </div>
       </article>
     `
@@ -592,10 +602,13 @@
           `${article.category} · ${article.date}`,
           article.title,
           `
-          <p style="font-size:1.02rem; color:var(--slate-700); line-height:1.75;">${escapeHtml(article.body)}</p>
-          <div style="margin-top:1.4rem; padding-top:1rem; border-top:1px solid var(--slate-200); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-            <span style="font-size:0.85rem; color:var(--slate-500);">Published by SILVARON LLP Corporate Communications</span>
-            <button type="button" class="btn btn-primary btn-sm" id="newsCloseActionBtn">Done Reading</button>
+          <div style="border-radius:var(--radius-sm); overflow:hidden; aspect-ratio:16/9; margin-bottom:1.1rem; border:1px solid var(--rule);">
+            <img src="${escapeHtml(article.image || '/images/hero-bridge.jpg')}" alt="${escapeHtml(article.title)}" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+          <p style="font-size:1rem; color:var(--ink-secondary); line-height:1.75; margin-top:0;">${escapeHtml(article.body)}</p>
+          <div style="margin-top:1.4rem; padding-top:1rem; border-top:1px solid var(--rule); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <span style="font-size:0.84rem; color:var(--ink-muted);">SILVARON LLP Corporate Communications</span>
+            <button type="button" class="btn btn-primary btn-sm" id="newsCloseActionBtn">Close</button>
           </div>
         `
         );
@@ -610,11 +623,11 @@
     tabs.innerHTML = state.offices
       .map(
         (o) =>
-          `<button type="button" class="pill-btn ${o.id === state.selectedOfficeId ? 'active' : ''}" data-office="${escapeHtml(o.id)}">${escapeHtml(o.city.split('—')[0].trim())}</button>`
+          `<button type="button" class="tab-link ${o.id === state.selectedOfficeId ? 'active' : ''}" data-office="${escapeHtml(o.id)}">${escapeHtml(o.city.split('—')[0].trim())}</button>`
       )
       .join('');
 
-    $$('#officeTabs .pill-btn').forEach((btn) => {
+    $$('#officeTabs .tab-link').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.selectedOfficeId = btn.dataset.office;
         renderOffices();
@@ -626,11 +639,11 @@
 
     $('#officeDetailCard').innerHTML = `
       <span class="eyebrow">${escapeHtml(active.region)}</span>
-      <h4 style="margin:0 0 0.5rem; font-family:var(--font-display); font-size:1.18rem;">${escapeHtml(active.city)}</h4>
-      <p style="margin:0 0 0.7rem; color:var(--slate-700); font-size:0.93rem;">${escapeHtml(active.address)}</p>
-      <div style="font-size:0.9rem; margin-bottom:0.3rem;"><strong>Phone:</strong> ${escapeHtml(active.phone)}</div>
-      <div style="font-size:0.9rem; margin-bottom:0.7rem;"><strong>Email:</strong> ${escapeHtml(active.email)}</div>
-      <div style="font-size:0.85rem; color:var(--slate-500); margin-bottom:1rem;"><strong>Key Functions:</strong> ${escapeHtml(active.focus)}</div>
+      <h4>${escapeHtml(active.city)}</h4>
+      <p style="margin:0 0 0.85rem; color:var(--ink-secondary); font-size:0.93rem;">${escapeHtml(active.address)}</p>
+      <div style="font-size:0.9rem; margin-bottom:0.35rem;"><strong>Phone:</strong> <span class="mono-val">${escapeHtml(active.phone)}</span></div>
+      <div style="font-size:0.9rem; margin-bottom:0.75rem;"><strong>Email:</strong> <span class="mono-val">${escapeHtml(active.email)}</span></div>
+      <div style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:1.15rem;"><strong>Mandates:</strong> ${escapeHtml(active.focus)}</div>
       <button type="button" class="btn btn-outline btn-sm" id="copyOfficeBtn">Copy Office Contact</button>
     `;
 
@@ -652,7 +665,7 @@
       .join('');
 
     openModal(
-      'Direct EPC Bids Desk',
+      'EPC Bids & Proposals Desk',
       'Partner With Us / Request Tender Brief',
       `
       <form id="modalRfpForm">
@@ -680,7 +693,7 @@
           <label for="mRfpMsg">Project Brief / Inquiry Details *</label>
           <textarea id="mRfpMsg" rows="4" required placeholder="Outline scope, location, and bid timeline...">${escapeHtml(defaultMessage)}</textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Request to Node.js Desk</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Tender Inquiry</button>
       </form>
     `
     );
@@ -710,14 +723,14 @@
 
   function openSearchModal() {
     openModal(
-      'Global Platform Search',
+      'Catalog Search',
       'Search Projects, Sectors, Careers & Press',
       `
       <div class="field">
         <input id="globalSearchInput" type="search" placeholder="Type e.g. Airport, HVDC, Semiconductor, Mumbai, BIM..." autofocus />
       </div>
       <div id="globalSearchResults" style="display:grid; gap:0.85rem; margin-top:1rem;">
-        <p style="color:var(--slate-500); margin:0;">Start typing to search across all SILVARON LLP records in Node.js.</p>
+        <p style="color:var(--ink-muted); margin:0;">Search across our projects, engineering sectors, career mandates, and newsroom updates.</p>
       </div>
     `
     );
@@ -729,7 +742,7 @@
       const q = input.value.trim();
       const box = $('#globalSearchResults');
       if (!q) {
-        box.innerHTML = `<p style="color:var(--slate-500); margin:0;">Type a keyword to search...</p>`;
+        box.innerHTML = `<p style="color:var(--ink-muted); margin:0;">Type a keyword to search...</p>`;
         return;
       }
       const res = await apiJson(`/api/search?q=${encodeURIComponent(q)}`);
@@ -741,7 +754,7 @@
             .map(
               (p) =>
                 `<div class="portal-item" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                  <div><strong>${escapeHtml(p.title)}</strong><div style="font-size:0.82rem; color:var(--slate-500);">${escapeHtml(p.location)} · ${escapeHtml(p.sectorName)}</div></div>
+                  <div><strong>${escapeHtml(p.title)}</strong><div style="font-size:0.82rem; color:var(--ink-muted);">${escapeHtml(p.location)} · ${escapeHtml(p.sectorName)}</div></div>
                   <button type="button" class="btn btn-primary btn-sm" data-jump-project="${escapeHtml(p.id)}">Open</button>
                 </div>`
             )
@@ -754,7 +767,7 @@
             .map(
               (s) =>
                 `<div class="portal-item" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                  <div><strong>${escapeHtml(s.name)}</strong><div style="font-size:0.82rem; color:var(--slate-500);">${escapeHtml(s.stats)}</div></div>
+                  <div><strong>${escapeHtml(s.name)}</strong><div style="font-size:0.82rem; color:var(--ink-muted);">${escapeHtml(s.stats)}</div></div>
                   <button type="button" class="btn btn-outline btn-sm" data-jump-sector="${escapeHtml(s.id)}">Explore</button>
                 </div>`
             )
@@ -767,7 +780,7 @@
             .map(
               (j) =>
                 `<div class="portal-item" style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-                  <div><strong>${escapeHtml(j.title)}</strong><div style="font-size:0.82rem; color:var(--slate-500);">${escapeHtml(j.location)}</div></div>
+                  <div><strong>${escapeHtml(j.title)}</strong><div style="font-size:0.82rem; color:var(--ink-muted);">${escapeHtml(j.location)}</div></div>
                   <button type="button" class="btn btn-outline btn-sm" data-jump-job="${escapeHtml(j.id)}">Apply</button>
                 </div>`
             )
@@ -779,13 +792,13 @@
           `<div><strong>Media Briefings (${res.articles.length})</strong><div class="portal-list">${res.articles
             .map(
               (a) =>
-                `<div class="portal-item"><strong>${escapeHtml(a.title)}</strong><div style="font-size:0.82rem; color:var(--slate-500);">${escapeHtml(a.date)} · ${escapeHtml(a.category)}</div></div>`
+                `<div class="portal-item"><strong>${escapeHtml(a.title)}</strong><div style="font-size:0.82rem; color:var(--ink-muted);">${escapeHtml(a.date)} · ${escapeHtml(a.category)}</div></div>`
             )
             .join('')}</div></div>`
         );
       }
 
-      box.innerHTML = blocks.length ? blocks.join('') : `<p style="color:var(--slate-500); margin:0;">No records matched "${escapeHtml(q)}".</p>`;
+      box.innerHTML = blocks.length ? blocks.join('') : `<p style="color:var(--ink-muted); margin:0;">No records matched "${escapeHtml(q)}".</p>`;
 
       $$('[data-jump-project]').forEach((b) => {
         b.onclick = () => openProjectModal(b.dataset.jumpProject);
@@ -815,20 +828,20 @@
               (inq) => `
           <div class="portal-item">
             <div class="portal-item-head">
-              <strong>${escapeHtml(inq.id)} · ${escapeHtml(inq.name)} (${escapeHtml(inq.organization)})</strong>
+              <strong><span class="mono-val">${escapeHtml(inq.id)}</span> · ${escapeHtml(inq.name)} (${escapeHtml(inq.organization)})</strong>
               <select class="search-input" style="min-width:155px; padding:0.25rem 0.5rem;" data-status-update="${escapeHtml(inq.id)}">
                 <option value="Received" ${inq.status === 'Received' ? 'selected' : ''}>Received</option>
                 <option value="Under Review" ${inq.status === 'Under Review' ? 'selected' : ''}>Under Review</option>
                 <option value="Proposal Assigned" ${inq.status === 'Proposal Assigned' ? 'selected' : ''}>Proposal Assigned</option>
               </select>
             </div>
-            <div style="font-size:0.85rem; color:var(--slate-700);">${escapeHtml(inq.sector)} · ${escapeHtml(inq.inquiryType)} · ${escapeHtml(inq.budget)}</div>
-            <div style="font-size:0.84rem; color:var(--slate-500); margin-top:0.25rem;">${escapeHtml(inq.message)}</div>
+            <div style="font-size:0.85rem; color:var(--ink-secondary);">${escapeHtml(inq.sector)} · ${escapeHtml(inq.inquiryType)} · ${escapeHtml(inq.budget)}</div>
+            <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.25rem;">${escapeHtml(inq.message)}</div>
           </div>
         `
             )
             .join('')
-        : `<p style="color:var(--slate-500);">No RFP or contact inquiries submitted yet. Try submitting the Contact form or "Partner / RFP" button!</p>`;
+        : `<p style="color:var(--ink-muted);">No RFP or contact inquiries submitted yet. Submit an inquiry from the Contact section or Partner / RFP button.</p>`;
 
       const appsHtml = store.applications.length
         ? store.applications
@@ -836,24 +849,24 @@
               (app) => `
           <div class="portal-item">
             <div class="portal-item-head">
-              <strong>${escapeHtml(app.id)} · ${escapeHtml(app.fullName)}</strong>
+              <strong><span class="mono-val">${escapeHtml(app.id)}</span> · ${escapeHtml(app.fullName)}</strong>
               <span class="meta-tag">${escapeHtml(app.status)}</span>
             </div>
-            <div style="font-size:0.85rem; color:var(--slate-700);">${escapeHtml(app.jobTitle)} (${escapeHtml(app.experienceYears)})</div>
-            <div style="font-size:0.82rem; color:var(--slate-500);">${escapeHtml(app.email)} · ${escapeHtml(app.phone)}</div>
+            <div style="font-size:0.85rem; color:var(--ink-secondary);">${escapeHtml(app.jobTitle)} (${escapeHtml(app.experienceYears)})</div>
+            <div style="font-size:0.82rem; color:var(--ink-muted);">${escapeHtml(app.email)} · ${escapeHtml(app.phone)}</div>
           </div>
         `
             )
             .join('')
-        : `<p style="color:var(--slate-500);">No job applications submitted yet.</p>`;
+        : `<p style="color:var(--ink-muted);">No job applications submitted yet.</p>`;
 
       const newsHtml = store.newsletter.length
         ? `<div class="job-meta-tags">${store.newsletter.map((s) => `<span class="meta-tag">${escapeHtml(s.email)}</span>`).join('')}</div>`
-        : `<p style="color:var(--slate-500);">No newsletter subscribers yet.</p>`;
+        : `<p style="color:var(--ink-muted);">No newsletter subscribers yet.</p>`;
 
       openModal(
-        'Node.js Persistent Store (data/submissions.json)',
-        `Live Submissions Desk (${total} Records)`,
+        'Corporate Bids & Talent Desk',
+        `Submissions Tracker (${total} Records)`,
         `
         <div style="display:grid; gap:1.25rem;">
           <div>
@@ -913,14 +926,12 @@
       state.selectedServiceId = state.services[0]?.id || null;
       state.selectedOfficeId = state.offices[0]?.id || null;
 
-      // Populate KPIs
       $('#kpiGrid').innerHTML = overview.kpis
         .map(
           (k) => `<div class="kpi-item"><div class="kpi-value">${escapeHtml(k.value)}${escapeHtml(k.suffix)}</div><div class="kpi-label">${escapeHtml(k.label)}</div></div>`
         )
         .join('');
 
-      // Populate contact sector dropdown
       $('#cSector').innerHTML = state.sectors
         .map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`)
         .join('');
@@ -970,16 +981,16 @@
 
   $('#heroAutoToggle').onclick = () => {
     state.heroPaused = !state.heroPaused;
-    $('#heroAutoToggle').textContent = state.heroPaused ? 'Resume Showcase' : 'Pause Showcase';
+    $('#heroAutoToggle').textContent = state.heroPaused ? 'Resume' : 'Pause';
   };
 
   $('#heroCapabilitiesBtn').onclick = () => {
     document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
   };
 
-  $$('#aboutTabs .pill-btn').forEach((btn) => {
+  $$('#aboutTabs .tab-link').forEach((btn) => {
     btn.addEventListener('click', () => {
-      $$('#aboutTabs .pill-btn').forEach((b) => b.classList.remove('active'));
+      $$('#aboutTabs .tab-link').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       renderAboutTab(btn.dataset.about);
     });
@@ -1011,10 +1022,10 @@
     loadJobs(false);
   });
 
-  $$('#newsFilters .pill-btn').forEach((btn) => {
+  $$('#newsFilters .filter-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.newsCategory = btn.dataset.cat;
-      $$('#newsFilters .pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      $$('#newsFilters .filter-tab').forEach((b) => b.classList.toggle('active', b === btn));
       loadNews();
     });
   });
@@ -1070,6 +1081,10 @@
   });
 
   $('#headerRfpBtn').onclick = () => openRfpModal();
+  $('#mobileRfpBtn').onclick = () => {
+    $('#navLinks').classList.remove('open');
+    openRfpModal();
+  };
   $('#heroRfpBtn').onclick = () => openRfpModal();
   $('#headerSearchBtn').onclick = openSearchModal;
   $('#topSearchBtn').onclick = openSearchModal;

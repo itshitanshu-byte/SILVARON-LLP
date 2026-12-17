@@ -16,7 +16,10 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8'
 };
 
@@ -121,7 +124,7 @@ async function handleApi(req, res, urlObj) {
     const store = await readStore();
     return sendJson(res, 200, {
       status: 'ok',
-      service: 'SILVARON LLP Node.js Platform',
+      service: 'SILVARON LLP Enterprise Platform',
       counts: {
         sectors: catalog.sectors.length,
         projects: catalog.projects.length,
@@ -185,7 +188,7 @@ async function handleApi(req, res, urlObj) {
       `EXECUTION MILESTONES`,
       ...project.milestones.map((m) => `  - ${m.phase}: ${m.progress}%`),
       ``,
-      `Generated via SILVARON LLP Node.js Portal (${new Date().toISOString()})`
+      `Generated via SILVARON LLP Engineering Desk (${new Date().toISOString()})`
     ].join('\n');
 
     res.writeHead(200, {
@@ -412,7 +415,11 @@ async function serveStatic(req, res, pathname) {
     }
     const ext = path.extname(resolved).toLowerCase();
     const content = await fs.readFile(resolved);
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    const headers = { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' };
+    if (['.jpg', '.jpeg', '.png', '.webp', '.svg', '.woff2'].includes(ext)) {
+      headers['Cache-Control'] = 'public, max-age=86400';
+    }
+    res.writeHead(200, headers);
     return res.end(content);
   } catch {
     // Fallback to index.html for SPA anchor/route navigation

@@ -10,7 +10,9 @@ const sectors = [
     highlights: ['Net-Zero Platinum Green Buildings', 'Modular Precast & 5D BIM Execution', 'Seismic-Resilient Civic Architecture'],
     description:
       'We engineer landmark civic institutions, integrated commercial districts, multi-specialty hospitals, and smart urban ecosystems designed for century-scale durability and energy efficiency.',
-    icon: 'building'
+    icon: 'building',
+    image: '/images/project-civic.jpg',
+    imageAlt: 'Sandstone and granite national civic assembly facade with landscaped plaza'
   },
   {
     id: 'transportation',
@@ -21,7 +23,9 @@ const sectors = [
     highlights: ['Underground TBM Tunneling', 'Greenfield Airport Terminals', 'Dedicated Freight & High-Speed Rail'],
     description:
       'Connecting growth corridors across the nation with elevated & underground metro rail networks, iconic cable-stayed sea links, expressways, and next-generation airport terminals.',
-    icon: 'train'
+    icon: 'train',
+    image: '/images/project-bridge.jpg',
+    imageAlt: 'Coastal marine highway bridge curving over harbour waters at dawn'
   },
   {
     id: 'power-energy',
@@ -32,7 +36,9 @@ const sectors = [
     highlights: ['±800 kV HVDC Bipole Systems', '765 kV GIS Substations', 'Grid-Scale Battery & Solar Integration'],
     description:
       'Strengthening national grid reliability through ultra-high-voltage transmission lines, gas-insulated substations, flue-gas desulfurization retrofits, and renewable evacuation networks.',
-    icon: 'bolt'
+    icon: 'bolt',
+    image: '/images/project-hvdc.jpg',
+    imageAlt: 'High-voltage transmission pole and ceramic insulator strings across arid terrain'
   },
   {
     id: 'advanced-tech',
@@ -42,8 +48,10 @@ const sectors = [
     stats: '650+ MW hyperscale capacity',
     highlights: ['Class-100 Semiconductor Cleanrooms', 'Tier-IV Liquid-Cooled Data Centers', 'Battery Cell Gigafactories'],
     description:
-      'Delivering ultra-precision controlled environments for semiconductor wafer fabs, AI-ready hyperscale data centers, and automated electric-vehicle battery manufacturing facilities.',
-    icon: 'chip'
+      'Delivering ultra-precision controlled environments for semiconductor wafer fabs, high-density hyperscale data centers, and automated electric-vehicle battery manufacturing facilities.',
+    icon: 'chip',
+    image: '/images/project-semiconductor.jpg',
+    imageAlt: 'Precision cleanroom manufacturing campus with elevated stainless utility pipe racks'
   },
   {
     id: 'oil-gas',
@@ -54,7 +62,9 @@ const sectors = [
     highlights: ['Modular Refinery Process Units', 'Electrolyzer & Green Hydrogen Balance-of-Plant', 'Cryogenic LNG Terminals'],
     description:
       'Executing complex hydrocarbon process units, petrochemical crackers, and next-generation green hydrogen and bio-refinery facilities under stringent zero-incident safety protocols.',
-    icon: 'flame'
+    icon: 'flame',
+    image: '/images/project-hydrogen.jpg',
+    imageAlt: 'Process engineering towers and modular stainless steel pipe racks against clear sky'
   },
   {
     id: 'water-env',
@@ -65,7 +75,9 @@ const sectors = [
     highlights: ['SCADA-Automated Water Distribution', 'Zero Liquid Discharge (ZLD) Systems', 'Municipal Effluent Recycling'],
     description:
       'Safeguarding urban water security through large-scale drinking water treatment plants, river-basin restoration, wastewater recycling, and automated irrigation networks.',
-    icon: 'water'
+    icon: 'water',
+    image: '/images/project-water.jpg',
+    imageAlt: 'Aerial view of circular concrete clarifiers at a modern municipal water treatment works'
   },
   {
     id: 'metals-minerals',
@@ -76,7 +88,9 @@ const sectors = [
     highlights: ['Blast Furnace & Sinter Plants', 'Low-Carbon DRI Steelmaking', 'Overland Pipe Conveyors'],
     description:
       'Partnering with global industrial leaders to construct high-capacity metallurgical plants, beneficiation units, and energy-efficient mineral processing infrastructure.',
-    icon: 'layers'
+    icon: 'layers',
+    image: '/images/sector-metals.jpg',
+    imageAlt: 'Heavy industrial blast furnaces and steelmaking gas ductwork infrastructure'
   },
   {
     id: 'space-nuclear',
@@ -87,7 +101,9 @@ const sectors = [
     highlights: ['Radiation-Shielded Containment Structures', 'Cryogenic Propulsion Test Stands', 'Precision Clean Assembly Bays'],
     description:
       'Supporting strategic national science and clean baseload energy programs with ultra-high-tolerance civil, mechanical, and instrumentation engineering.',
-    icon: 'orbit'
+    icon: 'orbit',
+    image: '/images/sector-space.jpg',
+    imageAlt: 'High-tolerance aerospace launch pad trench, cryogenic piping, and steel service structures'
   }
 ];
 
@@ -117,7 +133,9 @@ const projects = [
     ],
     themeColor: '#0A2463',
     accentColor: '#E88D14',
-    illustration: 'civic'
+    illustration: 'civic',
+    image: '/images/project-civic.jpg',
+    imageAlt: 'New National Civic Assembly Complex stone colonnades and plaza'
   },
   {
     id: 'western-international-airport',
@@ -144,7 +162,9 @@ const projects = [
     ],
     themeColor: '#0E4D92',
     accentColor: '#00A8E8',
-    illustration: 'airport'
+    illustration: 'airport',
+    image: '/images/project-airport.jpg',
+    imageAlt: 'Soaring international passenger terminal concourse with sunlit steel roof trusses'
   },
   {
     id: 'coastal-trans-harbour-link',
@@ -171,7 +191,9 @@ const projects = [
     ],
     themeColor: '#1034A6',
     accentColor: '#00B4D8',
-    illustration: 'bridge'
+    illustration: 'bridge',
+    image: '/images/project-bridge.jpg',
+    imageAlt: 'Konkan Trans-Harbour marine viaduct spanning coastal bay waters'
   },
   {
     id: 'underground-metro-line-3',
@@ -198,7 +220,9 @@ const projects = [
     ],
     themeColor: '#1B3B6F',
     accentColor: '#38BDF8',
-    illustration: 'metro'
+    illustration: 'metro',
+    image: '/images/project-metro.jpg',
+    imageAlt: 'Metropolitan rapid transit train arriving at vaulted steel-and-glass station'
   },
   {
     id: 'rajasthan-hvdc-corridor',
@@ -225,7 +249,9 @@ const projects = [
     ],
     themeColor: '#0F2C59',
     accentColor: '#F59E0B',
-    illustration: 'power'
+    illustration: 'power',
+    image: '/images/project-hvdc.jpg',
+    imageAlt: 'Extra-high-voltage transmission pole and insulator strings over desert terrain'
   },
   {
     id: 'dholera-semiconductor-fab',
@@ -252,7 +278,9 @@ const projects = [
     ],
     themeColor: '#091E42',
     accentColor: '#06B6D4',
-    illustration: 'semiconductor'
+    illustration: 'semiconductor',
+    image: '/images/project-semiconductor.jpg',
+    imageAlt: 'Dholera semiconductor cleanroom fab campus and elevated utility pipe bridges'
   },
   {
     id: 'kutch-green-ammonia-hub',
@@ -279,7 +307,9 @@ const projects = [
     ],
     themeColor: '#13315C',
     accentColor: '#10B981',
-    illustration: 'refinery'
+    illustration: 'refinery',
+    image: '/images/project-hydrogen.jpg',
+    imageAlt: 'Kutch green hydrogen and ammonia process towers and modular pipe racks'
   },
   {
     id: 'godavari-water-grid',
@@ -293,7 +323,7 @@ const projects = [
     client: 'State Water Infrastructure Board',
     impactMetric: '850 MLD Capacity · Serves 4.2 Million Citizens',
     summary:
-      'AI-monitored potable water treatment and industrial effluent recycling network reducing non-revenue water losses below 8% using ultrasonic telemetry valves.',
+      'SCADA-monitored potable water treatment and industrial effluent recycling network reducing non-revenue water losses below 8% using ultrasonic telemetry valves.',
     scope: [
       '850 MLD rapid gravity filtration, ozonation, and SCADA control center',
       '340 km ductile iron & MS trunk mains with real-time leak detection',
@@ -306,7 +336,38 @@ const projects = [
     ],
     themeColor: '#0A369D',
     accentColor: '#22D3EE',
-    illustration: 'water'
+    illustration: 'water',
+    image: '/images/project-water.jpg',
+    imageAlt: 'Aerial view of circular water treatment clarifiers in Deccan water grid'
+  },
+  {
+    id: 'kalinganagar-steel-complex',
+    title: 'Kalinganagar Low-Carbon Integrated Steel Complex',
+    sectorId: 'metals-minerals',
+    sectorName: 'Metals & Minerals',
+    location: 'Jajpur, Odisha',
+    status: 'Completed',
+    year: '2025',
+    value: '₹5,180 Cr',
+    client: 'Eastern Metallurgical Industries Ltd.',
+    impactMetric: '5.0 MTPA Capacity · Top-Gas Recovery Power',
+    summary:
+      'Integrated blast furnace, sinter plant, and dry-quenching material handling package incorporating closed-loop process cooling and 38% lower particulate intensity.',
+    scope: [
+      'Turnkey civil, heavy structural steelwork, and refractory installation for 4,330 m³ blast furnace',
+      'Overland enclosed pipe conveyors and automated raw-material blending yards',
+      'Top-gas recovery turbine power block and dry slag granulation utilities'
+    ],
+    milestones: [
+      { phase: 'Heavy Piling & Furnace Hearth Foundations', progress: 100 },
+      { phase: 'Shell Erection, Hot Blast Stoves & Gas Cleaning', progress: 100 },
+      { phase: 'Refractory Dry-Out & Hot Metal Blow-In', progress: 100 }
+    ],
+    themeColor: '#27313D',
+    accentColor: '#B34B12',
+    illustration: 'layers',
+    image: '/images/sector-metals.jpg',
+    imageAlt: 'Heavy industrial blast furnaces and steelmaking gas ductwork infrastructure'
   }
 ];
 
@@ -347,10 +408,10 @@ const services = [
     title: 'Construction, Heavy Lift & Commissioning',
     subtitle: 'Technology-enabled site execution with zero-harm culture.',
     description:
-      'Our sites deploy drone photogrammetry, AI safety vision analytics, mechanized slip-forming, and modular erection rigs to deliver mega-projects safely ahead of schedule.',
+      'Our sites deploy drone photogrammetry, automated site telemetry, mechanized slip-forming, and modular erection rigs to deliver mega-projects safely ahead of schedule.',
     capabilities: [
       'Mechanized concreting, TBM tunneling & heavy marine rigging',
-      'AI-powered PPE & hazard detection across active zones',
+      'Real-time PPE & crane-zone proximity alerts across active zones',
       'Integrated pre-commissioning, cold/hot trials & handover'
     ],
     metricLabel: 'Safe Man-Hours Logged',
@@ -427,12 +488,12 @@ const jobs = [
   },
   {
     id: 'JOB-2026-05',
-    title: 'HSE & AI Safety Systems Specialist',
+    title: 'HSE & Field Safety Systems Specialist',
     department: 'Safety & Sustainability',
     location: 'Chennai, Tamil Nadu',
     experience: '5–9 Years',
     type: 'Full-Time',
-    summary: 'Champion zero-harm site operations, behavioural safety coaching, and computer-vision hazard analytics across mega-sites.'
+    summary: 'Champion zero-harm site operations, behavioural safety coaching, and telemetry-driven hazard monitoring across active project sites.'
   },
   {
     id: 'JOB-2026-06',
@@ -451,6 +512,7 @@ const newsArticles = [
     category: 'Press Release',
     date: 'December 2026',
     readTime: '3 min read',
+    image: '/images/project-hvdc.jpg',
     title: 'SILVARON LLP Secures ₹4,350 Cr Thar Renewable HVDC Transmission Mandate',
     excerpt: 'The landmark ±800 kV corridor will evacuate 6 GW of clean solar energy from Western Rajasthan into the national grid.',
     body: 'SILVARON LLP has been awarded a strategic turnkey EPC contract to construct a 950-kilometer ±800 kV HVDC transmission link along with high-capacity GIS converter bays. Using drone-guided conductor stringing and low-carbon foundation concrete, the corridor will reduce transmission losses and accelerate India’s clean-energy grid integration by 2027.'
@@ -460,6 +522,7 @@ const newsArticles = [
     category: 'Project Milestone',
     date: 'November 2026',
     readTime: '4 min read',
+    image: '/images/project-semiconductor.jpg',
     title: 'Sub-Fab Waffle Slab Completed in Record Time at Dholera Cleanroom Campus',
     excerpt: 'Precision concrete pouring achieves Class-A micro-vibration tolerances 28 days ahead of baseline schedule.',
     body: 'Our Advanced Technology Facilities division achieved a major civil engineering milestone at the Dholera Semiconductor Fab campus, completing 45,000 cubic meters of continuous low-heat precision concrete placement. Real-time IoT maturity sensors and automated laser screeding ensured stringent sub-micron vibration compliance.'
@@ -469,6 +532,7 @@ const newsArticles = [
     category: 'Sustainability & CSR',
     date: 'October 2026',
     readTime: '3 min read',
+    image: '/images/about-engineers.jpg',
     title: '35,000+ Technicians Certified Under Kaushal Shakti Skill Initiative',
     excerpt: 'Across 14 residential skill centers, rural youth receive certified training in welding, solar installation, and digital surveying.',
     body: 'Aligned with our commitment to transforming communities around every project footprint, SILVARON LLP crossed 35,000 certified artisans under its Kaushal Shakti vocational mission. Over 84% of graduates have been placed across national infrastructure corridors with formal safety credentials and social security.'
@@ -478,6 +542,7 @@ const newsArticles = [
     category: 'Innovation',
     date: 'September 2026',
     readTime: '5 min read',
+    image: '/images/esg-solar-water.jpg',
     title: 'Annual Sustainability Report: 41% Scope 1 & 2 Intensity Reduction Achieved',
     excerpt: 'Electrified site machinery, blended low-carbon cements, and solar-powered batching plants drive measurable decarbonization.',
     body: 'SILVARON LLP published its FY26 Integrated ESG & Sustainability Report detailing verifiable progress toward Net-Zero Operations by 2040. Highlights include 100% renewable electricity across central engineering campuses, 1.8 billion liters of rainwater recharged, and widespread deployment of green hydrogen-ready fabrication yards.'
@@ -491,7 +556,7 @@ const offices = [
     region: 'West India',
     address: 'One Silvaron Centre, Trans-Harbour Business District, Bandra-Kurla Complex, Mumbai 400051',
     phone: '+91 22 6740 8800',
-    email: 'corp@silvaronllp.example',
+    email: 'corporate@silvaronllp.in',
     focus: 'Executive Leadership, Urban Infra, Finance & Strategic Partnerships'
   },
   {
@@ -500,7 +565,7 @@ const offices = [
     region: 'South India',
     address: 'Mithona Towers II, HITEC Financial Corridor, Madhapur, Hyderabad 500081',
     phone: '+91 40 6623 9100',
-    email: 'engineering@silvaronllp.example',
+    email: 'engineering@silvaronllp.in',
     focus: '5D BIM Center of Excellence, Power Grids, Water & Metals Engineering'
   },
   {
@@ -509,7 +574,7 @@ const offices = [
     region: 'North India',
     address: 'Apex Infra Park, Sector 135 Expressway, Noida 201304',
     phone: '+91 120 489 7200',
-    email: 'north@silvaronllp.example',
+    email: 'north@silvaronllp.in',
     focus: 'Airports, High-Speed Rail, Metro Corridors & Transmission'
   },
   {
@@ -518,7 +583,7 @@ const offices = [
     region: 'Middle East & Africa',
     address: 'Gate Village Tower 04, DIFC, P.O. Box 50678, Dubai, UAE',
     phone: '+971 4 382 4400',
-    email: 'global@silvaronllp.example',
+    email: 'global@silvaronllp.in',
     focus: 'International EPC, Hydrocarbon Modules, Desalination & Substations'
   }
 ];
